@@ -59,7 +59,7 @@ Built specifically for the **Clerk Buildathon**, Verdict demonstrates how **Cler
 - **Progressive Disclosure & Zero-Friction Browsing**: Visitors can explore the landing page, view sample analyses, and draft startup ideas freely without an immediate login wall.
 - **Just-in-Time Authentication**: When a user clicks **"Get my verdict"** or accesses **"History"**, Clerk’s modal sign-in (`<SignInButton mode="modal">`) triggers smoothly without losing their drafted idea.
 - **Full-Stack Authentication Architecture**:
-  - **Frontend (`@clerk/clerk-react`)**: Seamlessly manages user identity, session state, and UI gating using `<SignedIn>`, `<SignedOut>`, `useAuth()`, and `<UserButton />`.
+  - **Frontend (`@clerk/react`)**: Seamlessly manages user identity, session state, and UI gating using `<Show>`, `useAuth()`, and `<UserButton />`.
   - **Backend (`@clerk/express`)**: The Express 5 backend validates session tokens via `clerkMiddleware()` and extracts authenticated credentials with `getAuth(req)` to protect the verdict generation endpoint (`/api/verdict/analyze`).
 - **Per-User Multi-Tenant History Isolation**: Past evaluations and scores are strictly scoped to the authenticated user ID (`verdict-history-{userId}`), ensuring complete data privacy and cross-session persistence across devices.
 - **Embedded Account Management**: Founders can view and manage their account details, security settings, and active sessions directly from the custom-styled `<UserButton />` in the navbar.
@@ -120,7 +120,7 @@ Verdict/
 
 | Layer | Technology |
 |---|---|
-| **Authentication** | **Clerk** (`@clerk/clerk-react`, `@clerk/express`) |
+| **Authentication** | **Clerk** (`@clerk/react`, `@clerk/express`) |
 | **Frontend** | React 19, Vite 7, TypeScript, Tailwind CSS, Framer Motion, Wouter, Lucide Icons |
 | **Backend** | Express 5, Node.js (ESM), `@google/genai`, Pino HTTP |
 | **Database** | Neon Serverless PostgreSQL, Drizzle ORM |

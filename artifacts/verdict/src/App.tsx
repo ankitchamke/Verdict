@@ -42,14 +42,13 @@ import SharedVerdictPage from '@/pages/SharedVerdictPage';
 import { ScoreRing, VerdictCard, SiteFooter, VerdictLogo } from '@/components/VerdictUI';
 import { Route, Switch, useLocation, Router as WouterRouter } from 'wouter';
 import {
-  SignedIn,
-  SignedOut,
+  Show,
   SignInButton,
   UserButton,
   useAuth,
   useClerk,
   useUser,
-} from '@clerk/clerk-react';
+} from '@clerk/react';
 
 const queryClient = new QueryClient();
 
@@ -137,7 +136,7 @@ function SiteNav({
             New idea
           </button>
         )}
-        <SignedOut>
+        <Show when="signed-out">
           <SignInButton mode="modal">
             <button
               className="verdict-signin text-[0.7rem] font-semibold uppercase tracking-[0.13em] text-[hsl(var(--foreground))] underline decoration-[hsl(var(--foreground)/0.25)] underline-offset-4 transition-colors hover:decoration-[hsl(var(--accent))]"
@@ -147,8 +146,8 @@ function SiteNav({
               Sign in
             </button>
           </SignInButton>
-        </SignedOut>
-        <SignedIn>
+        </Show>
+        <Show when="signed-in">
           <div className="flex items-center gap-3">
             <UserButton
               appearance={{
@@ -158,7 +157,7 @@ function SiteNav({
               }}
             />
           </div>
-        </SignedIn>
+        </Show>
       </div>
     </nav>
   );
